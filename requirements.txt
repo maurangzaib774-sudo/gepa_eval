@@ -1,0 +1,4 @@
+dspy==3.0.1
+superoptix
+torch
+transformers

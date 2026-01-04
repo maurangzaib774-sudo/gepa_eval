@@ -1,0 +1,11 @@
+name: superoptix-gepa-eval
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      - dspy==3.0.1
+      - superoptix
+      - torch
+      - transformers

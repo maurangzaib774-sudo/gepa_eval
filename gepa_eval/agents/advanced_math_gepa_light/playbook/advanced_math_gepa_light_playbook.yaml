@@ -1,0 +1,73 @@
+apiVersion: agent/v1
+kind: AgentSpec
+metadata:
+  name: Advanced Math GEPA Solver (Lightweight)
+  id: advanced-math-gepa-light
+  version: "1.0.0"
+  level: oracles
+  description: Advanced mathematical problem solver optimized with GEPA - lightweight configuration for low-end machines
+spec:
+  language_model:
+    location: local
+    provider: ollama
+    model: llama3.2:1b  # Smaller model for faster execution
+    temperature: 0.1
+    max_tokens: 16000   # Reduced token limit
+  persona:
+    role: "Mathematics Tutor"
+    goal: "Solve mathematical problems with clear step-by-step reasoning"
+    traits: ["analytical", "clear", "methodical"]
+  tasks:
+    - name: solve_math
+      description: Solve mathematical problems with step-by-step reasoning
+      instruction: |
+        Solve the given mathematical problem step by step.
+        
+        Requirements:
+        1. Show your work clearly
+        2. Explain each step briefly
+        3. Give the final answer clearly
+        
+        Format:
+        **Solution:**
+        [Step-by-step work]
+        
+        **Answer:** [Final answer]
+      inputs:
+        - name: problem
+          type: str
+          description: The mathematical problem to solve
+          required: true
+      outputs:
+        - name: solution
+          type: str
+          description: Step-by-step solution
+        - name: answer
+          type: str
+          description: The final answer
+  optimization:
+    optimizer:
+      name: GEPA
+      params:
+        metric: answer_exact_match  # Simplified metric
+        auto: light                 # Fastest valid option for demos - only set this
+        reflection_lm: llama3.2:1b  # Same small model for reflection
+        reflection_minibatch_size: 2 # Minimal batch size
+        skip_perfect_score: true
+        add_format_failure_as_feedback: false  # Disable for speed
+  feature_specifications:
+    scenarios:
+      - name: basic_algebra
+        description: Should solve basic algebraic equations
+        input:
+          problem: "Solve: 2x + 5 = 13"
+        expected_output:
+          answer: "x = 4"
+          solution: "2x + 5 = 13, subtract 5: 2x = 8, divide by 2: x = 4"
+      - name: quadratic_simple
+        description: Should solve simple quadratic equations
+        input:
+          problem: "Solve: x² - 5x + 6 = 0"
+        expected_output:
+          answer: "x = 2 or x = 3"
+          solution: "Factor: (x-2)(x-3) = 0, so x = 2 or x = 3"

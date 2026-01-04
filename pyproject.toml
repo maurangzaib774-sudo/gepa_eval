@@ -1,0 +1,55 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "gepa_eval"
+version = "0.1.0"
+description = "An autonomous GEPA agent system powered by SuperOptiX"
+authors = [{ name = "Shashi Jagtap", email = "shashi@super-agentic.ai" }]
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+dependencies = [
+    "colorama==0.4.6",
+    "dspy==3.0.1",
+    "pyyaml==6.0.2",
+    "numpy==2.3.1",
+    "rich==14.0.0",
+    "typer==0.9.0",
+    "jinja2==3.1.6",
+    "requests==2.32.4",
+    "transformers>=4.46.1",
+    "torch>=2.7.1",
+    "accelerate",
+    "superoptix",
+]
+
+[project.optional-dependencies]
+
+
+[project.urls]
+Homepage = "https://github.com/SuperagenticAI/gepa_eval"
+Repository = "https://github.com/SuperagenticAI/gepa_eval.git"
+"Bug Tracker" = "https://github.com/SuperagenticAI/gepa_eval/issues"
+
+[project.scripts]
+gepa_eval = "gepa_eval.cli.main:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["gepa_eval"]
+
+[tool.hatch.build.targets.wheel.sources]
+"gepa_eval" = "gepa_eval"
+
+[tool.black]
+line-length = 88
+target-version = ["py311"]
+
+[tool.isort]
+profile = "black"
+multi_line_output = 3
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
